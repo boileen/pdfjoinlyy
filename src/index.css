@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts — no CDN dependency, so icons never render as words. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Previous faces kept locally so a switch back is a one-line change. */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* Kept locally so the original Stitch typeface can be restored instantly. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+@theme {
+  /* Stitch palette — source of truth: design.md */
+  --color-primary: #b70011;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #8f000d;
+  --color-primary-container: #dc2626;
+  --color-on-primary-container: #fff6f5;
+  --color-primary-fixed: #ffdad6;
+  --color-primary-fixed-dim: #ffb4ab;
+  --color-primary-tint: #fff6f5;
+
+  --color-canvas: #faf8ff;
+  --color-surface: #ffffff;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f2f3ff;
+  --color-surface-container: #eaedff;
+  --color-surface-high: #e2e7ff;
+  --color-surface-highest: #dae2fd;
+  --color-surface-dim: #d2d9f4;
+  --color-surface-variant: #dae2fd;
+
+  --color-heading: #131b2e;
+  --color-on-surface: #131b2e;
+  --color-body: #5c403c;
+  --color-on-surface-variant: #5c403c;
+  --color-outline: #916f6b;
+  --color-outline-variant: #e6bdb8;
+  --color-border: #e2e8f0;
+
+  --color-secondary: #006c49;
+  --color-secondary-container: #6cf8bb;
+  --color-tertiary: #005e8d;
+  --color-tertiary-container: #0078b2;
+  --color-inverse-surface: #283044;
+  --color-inverse-on-surface: #eef0ff;
+
+  --color-verified: #10b981;
+  --color-verified-tint: #ecfdf5;
+  --color-error: #ba1a1a;
+
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-icons: "Material Symbols Outlined";
+
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-canvas text-heading font-sans;
+  }
+
+  .material-symbols-outlined {
+    font-family: var(--font-icons);
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: "liga" 1;
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  }
+}
+
+/* Exact Stitch fontSize + fontFamily tokens. Both the Stitch names and the
+   short aliases used by existing components are provided. */
+@layer utilities {
+  .text-display-lg-mobile,
+  .text-display {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+
+  .text-display-lg {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  .text-headline-lg {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .text-headline-md {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  .text-headline-sm {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  .text-body-lg {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  .text-label-code-md,
+  .text-code-md {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  .text-label-code-sm,
+  .text-code-sm {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+
+  .font-display-lg,
+  .font-display-lg-mobile,
+  .font-headline-lg,
+  .font-headline-md,
+  .font-headline-sm,
+  .font-body-lg,
+  .font-body-md,
+  .font-body-sm {
+    font-family: var(--font-sans);
+  }
+
+  /* Preview helper: forces the original Stitch face for side-by-side comparison. */
+  .font-plus-jakarta {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+
+  .font-label-code-md,
+  .font-label-code-sm {
+    font-family: var(--font-mono);
+  }
+}
+
+@media (min-width: 768px) {
+  .text-display {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Space Grotesk's heaviest real cut is 700 — avoid faux-bold on display text. */
+.text-display,
+.text-display-lg-mobile,
+.text-display-lg {
+  font-weight: 700;
+}
