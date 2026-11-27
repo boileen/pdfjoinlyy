@@ -30,7 +30,6 @@ export function HomePage() {
   return (
     <main className="mx-auto max-w-6xl px-4 pt-5 pb-8 md:px-6">
       <Hero
-        eyebrow={`${TOOL_COUNT} PDF TOOLS · ONE PLACE`}
         title={
           <>
             Every PDF tool you need.
