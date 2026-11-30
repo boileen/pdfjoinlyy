@@ -9,7 +9,7 @@ export interface RouteSEO {
 export const SEO_ROUTES: RouteSEO[] = [
   {
     path: '/',
-    title: 'Merge & Split PDF Online — Free Tools | PDFSeam',
+    title: 'Merge & Split PDF Online — Free Tools | PDFJoinly',
     description:
       'Combine multiple PDFs or split PDF pages with browser-based tools. Choose a tool and download the result.',
     h1: 'Merge & Split PDF Files Online',
@@ -17,7 +17,7 @@ export const SEO_ROUTES: RouteSEO[] = [
   },
   {
     path: '/merge-pdf',
-    title: 'Merge PDF Files Online | PDFSeam',
+    title: 'Merge PDF Files Online | PDFJoinly',
     description:
       'Merge multiple PDF files into one clean file. Reorder before merging and download the result.',
     h1: 'Merge PDF Files Online',
@@ -25,7 +25,7 @@ export const SEO_ROUTES: RouteSEO[] = [
   },
   {
     path: '/split-pdf',
-    title: 'Split PDF Pages Online | PDFSeam',
+    title: 'Split PDF Pages Online | PDFJoinly',
     description:
       'Split PDF pages by range, interval, or burst all pages. Download separate files or a ZIP.',
     h1: 'Split PDF Pages by Range or Interval',
@@ -33,7 +33,7 @@ export const SEO_ROUTES: RouteSEO[] = [
   },
   {
     path: '/tools',
-    title: 'All PDF Tools | PDFSeam',
+    title: 'All PDF Tools | PDFJoinly',
     description:
       'Browse PDF tools for organising, converting, editing, and protecting PDFs. Search or filter by category.',
     h1: 'All PDF tools in one place',
@@ -41,10 +41,10 @@ export const SEO_ROUTES: RouteSEO[] = [
   },
   {
     path: '/privacy-policy',
-    title: 'Privacy Policy | PDFSeam',
-    description: 'The PDFSeam privacy policy page is being prepared. Check back soon for the full policy.',
+    title: 'Privacy Policy | PDFJoinly',
+    description: 'The PDFJoinly privacy policy page is being prepared. Check back soon for the full policy.',
     h1: 'Privacy Policy',
-    keyword: 'PDFSeam privacy policy',
+    keyword: 'PDFJoinly privacy policy',
   },
 ];
 

@@ -1,11 +1,11 @@
-# PDFSeam — Implementation Plan
+# PDFJoinly — Implementation Plan
 
 ## Goal
 
-Turn the `pdf merger` project (currently 2 working tools with a bare interface) into the full PDFSeam experience:
+Turn the `pdf merger` project (currently 2 working tools with a bare interface) into the full PDFJoinly experience:
 
 - the **Stitch visual style** (lavender/crimson palette, Material Symbols icons, Plus Jakarta Sans typography, rounded cards)
-- the **full tool catalog** from the original `PDFSeam-source.zip` app
+- the **full tool catalog** from the original `PDFJoinly-source.zip` app
 - all processing still happens **in the browser**
 
 ## Locked decisions
@@ -30,8 +30,8 @@ Note: "your PDFs are never uploaded" is the accurate claim. Avoid absolute phras
 
 | Folder | Role |
 |---|---|
-| `stitch_pdfseam_saas_interface/` | Visual reference mockups + raw design tokens. Do not copy its HTML verbatim. |
-| `PDFSeam-source.zip` / `PDFSeam/` | Source of the ~34 tool definitions and processing logic. Parts bin only. |
+| `stitch_pdfjoinly_saas_interface/` | Visual reference mockups + raw design tokens. Do not copy its HTML verbatim. |
+| `PDFJoinly-source.zip` / `PDFJoinly/` | Source of the ~34 tool definitions and processing logic. Parts bin only. |
 | `pdf merger/` | **The app we edit.** |
 
 ## Tech stack

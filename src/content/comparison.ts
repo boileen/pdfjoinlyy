@@ -1,22 +1,22 @@
 export const COMPARISON = [
   {
     feature: 'Merge up to 25 files',
-    PDFSeam: 'Yes',
+    PDFJoinly: 'Yes',
     Competitors: 'Varies',
   },
   {
     feature: 'Page range selection',
-    PDFSeam: 'Yes',
+    PDFJoinly: 'Yes',
     Competitors: 'Often',
   },
   {
     feature: 'Batch download as ZIP',
-    PDFSeam: 'Yes',
+    PDFJoinly: 'Yes',
     Competitors: 'Varies',
   },
   {
     feature: 'Vector quality preserved',
-    PDFSeam: 'Yes, for structural edits',
+    PDFJoinly: 'Yes, for structural edits',
     Competitors: 'Varies',
   },
 ] as const;

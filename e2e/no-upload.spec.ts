@@ -42,7 +42,7 @@ test('merge runs entirely in the browser with zero uploaded bytes', async ({ pag
     page.getByRole('button', { name: /Merge 1 PDF/ }).click(),
   ]);
 
-  expect(download.suggestedFilename()).toBe('pdfseam-merged.pdf');
+  expect(download.suggestedFilename()).toBe('pdfjoinly-merged.pdf');
   expectNoUploads(uploads);
 });
 
@@ -60,6 +60,6 @@ test('split burst runs entirely in the browser with zero uploaded bytes', async 
     page.getByRole('button', { name: 'Split & Download' }).click(),
   ]);
 
-  expect(download.suggestedFilename()).toBe('pdfseam-split-pages.zip');
+  expect(download.suggestedFilename()).toBe('pdfjoinly-split-pages.zip');
   expectNoUploads(uploads);
 });

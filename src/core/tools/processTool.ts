@@ -73,7 +73,7 @@ async function previewHandler(
     y -= size + 8;
   };
 
-  heading('PDFSeam - pipeline preview');
+  heading('PDFJoinly - pipeline preview');
   line(`Tool: ${tool?.title ?? input.toolId}`);
   line('This placeholder confirms the form, worker, progress and download flow.');
   line('Real document processing for this tool is connected in Phase 3.');

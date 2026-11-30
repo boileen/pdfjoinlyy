@@ -1,5 +1,5 @@
 /**
- * Slice A — structural PDF tools ported from the original PDFSeam operations.
+ * Slice A — structural PDF tools ported from the original PDFJoinly operations.
  * All work happens on ArrayBuffers inside the worker via pdf-lib.
  */
 

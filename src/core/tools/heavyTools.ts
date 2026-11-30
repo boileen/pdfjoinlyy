@@ -56,7 +56,7 @@ function loadPublicModule<T>(scriptUrl: string, globalKey: string): Promise<T> {
 }
 
 const defaultQpdfLoader: QpdfLoader = () =>
-  loadPublicModule<QpdfModule>('/vendor/qpdf/loader.js', '__PDFSEAM_QPDF__');
+  loadPublicModule<QpdfModule>('/vendor/qpdf/loader.js', '__PDFJOINLY_QPDF__');
 
 function checkCancelled(isCancelled: ToolCancelledCheck) {
   if (isCancelled()) throw new PdfEngineError('WORKER_CANCELLED', 'Operation cancelled.');
@@ -129,7 +129,7 @@ interface TesseractModule {
 export type TesseractLoader = () => Promise<TesseractModule>;
 
 const defaultTesseractLoader: TesseractLoader = () =>
-  loadPublicModule<TesseractModule>('/vendor/ocr/loader.js', '__PDFSEAM_TESSERACT__');
+  loadPublicModule<TesseractModule>('/vendor/ocr/loader.js', '__PDFJOINLY_TESSERACT__');
 
 export async function ocrPdf(
   data: ArrayBuffer,

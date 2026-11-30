@@ -1,7 +1,7 @@
 {
-  "name": "pdf-merger",
+  "name": "pdfjoinly",
   "version": "1.0.0",
-  "description": "PDFSeam — Client-Side PDF Merger & Splitter",
+  "description": "PDFJoinly — Client-Side PDF Merger & Splitter",
   "main": "index.js",
   "scripts": {
     "dev": "vite",

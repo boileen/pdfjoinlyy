@@ -1,15 +1,15 @@
-# PDFSeam Design System
+# PDFJoinly Design System
 
-**Project:** PDFSeam — Client-Side PDF Merger & Splitter  
+**Project:** PDFJoinly — Client-Side PDF Merger & Splitter  
 **Document status:** Implementation reference  
-**Source:** `stitch_pdfseam_saas_interface.zip` → `pdfseam/DESIGN.md`  
+**Source:** `stitch_pdfjoinly_saas_interface.zip` → `pdfjoinly/DESIGN.md`  
 **Note:** The Stitch design tokens are the single source of truth for colour and typography.
 
 ---
 
 ## 1. Brand & style
 
-PDFSeam establishes a **high-precision, privacy-first utility aesthetic** for local-first browser operations. The interface combines:
+PDFJoinly establishes a **high-precision, privacy-first utility aesthetic** for local-first browser operations. The interface combines:
 
 - **Utilitarian discipline:** every layout element directly supports file manipulation, sequence verification, or privacy reassurance. No decorative flourishes.
 - **Privacy as physical presence:** privacy guarantees (client-side processing, zero server transmission) are manifested visually through crisp status indicators, dedicated security badges, and unyielding micro-surfaces.
@@ -23,7 +23,7 @@ PDFSeam establishes a **high-precision, privacy-first utility aesthetic** for lo
 The visual language is deliberately distinct from sibling tools in the portfolio:
 - CleanAIMetadata → Royal Blue
 - ClearHEIC → Cobalt / Indigo
-- **PDFSeam → Crimson / Signal Red**
+- **PDFJoinly → Crimson / Signal Red**
 
 ---
 
@@ -194,7 +194,7 @@ The interface balances functional geometric rigor with contemporary warmth by an
 
 ## 8. Page layout structure
 
-1. **Sticky top navigation bar** — PDFSeam lockup ("LOCAL DOCUMENT ENGINE"), 2 primary tool route tabs (Merge PDF, Split PDF), and "100% On-Device · Zero Uploads" trust badge.
+1. **Sticky top navigation bar** — PDFJoinly lockup ("LOCAL DOCUMENT ENGINE"), 2 primary tool route tabs (Merge PDF, Split PDF), and "100% On-Device · Zero Uploads" trust badge.
 2. **Centered above-the-fold Hero** — `<h1>`, subtitle, and quick trust bullets.
 3. **Primary Interactive Workspace Card** — Merge/Split mode switcher, Dropzone, File Queue / Page Preview Grid, and sticky Action Footer.
 4. **Below-the-fold SEO Pyramid** — 4-Step "How It Works" strip, 6-Card Privacy & Speed Bento Grid, Competitor Comparison Table, and FAQ Accordion.

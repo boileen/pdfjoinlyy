@@ -5,7 +5,7 @@ export const MESSAGES = {
     processing: 'Choose PDF files to continue.',
   },
   merge: {
-    outputNamePlaceholder: 'pdfseam-merged.pdf',
+    outputNamePlaceholder: 'pdfjoinly-merged.pdf',
     commitButton: 'Merge PDFs',
     clearAll: 'Clear All',
     queueHeader: 'Files to Merge',

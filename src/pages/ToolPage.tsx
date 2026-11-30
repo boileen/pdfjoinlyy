@@ -158,7 +158,7 @@ function NotFound({ toolId }: { toolId?: string }) {
         title="We couldn't find that tool"
         description={
           toolId
-            ? `"${toolId}" is not in the PDFSeam tool catalog. Check the directory for the full list.`
+            ? `"${toolId}" is not in the PDFJoinly tool catalog. Check the directory for the full list.`
             : 'Check the directory for the full list of PDF tools.'
         }
       />

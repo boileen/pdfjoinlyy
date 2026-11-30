@@ -2,10 +2,10 @@ export function generateWebApplicationJSONLD() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'PDFSeam',
+    name: 'PDFJoinly',
     applicationCategory: 'UtilityApplication',
     description: 'Browser-based PDF tools for merging, splitting, converting, and editing documents.',
-    url: 'https://pdfseam.com',
+    url: 'https://pdfjoinly.com',
   };
 }
 

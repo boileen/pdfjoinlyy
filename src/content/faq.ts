@@ -16,7 +16,7 @@ export const FAQS = [
   },
   {
     question: 'Does it work on Mac, Windows, and mobile?',
-    answer: 'Yes. PDFSeam runs in a modern web browser on any of those platforms.',
+    answer: 'Yes. PDFJoinly runs in a modern web browser on any of those platforms.',
   },
   {
     question: 'Do I need to be online?',

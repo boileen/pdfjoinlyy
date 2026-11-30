@@ -28,7 +28,7 @@ export function useMergeJob() {
           type: 'merge',
           files: buffers,
           fileNames: files.map((f) => f.name),
-          outputName: mergeState.outputName || 'pdfseam-merged.pdf',
+          outputName: mergeState.outputName || 'pdfjoinly-merged.pdf',
         },
         {
           onProgress: (progress, phase) => setMergeJob({ progress, phase }),

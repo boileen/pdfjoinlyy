@@ -155,7 +155,7 @@ export function HomePage() {
         </div>
       </Section>
 
-      <Section eyebrow="Comparison" title="How PDFSeam compares">
+      <Section eyebrow="Comparison" title="How PDFJoinly compares">
         <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
           <table className="w-full text-left">
             <thead className="bg-surface-low">
@@ -164,7 +164,7 @@ export function HomePage() {
                   Feature
                 </th>
                 <th className="text-code-sm px-4 py-3 uppercase tracking-wider text-primary">
-                  PDFSeam
+                  PDFJoinly
                 </th>
                 <th className="text-code-sm px-4 py-3 uppercase tracking-wider text-outline">
                   Typical online tool
@@ -175,7 +175,7 @@ export function HomePage() {
               {COMPARISON.map((row) => (
                 <tr key={row.feature}>
                   <td className="text-body-md px-4 py-3 text-heading">{row.feature}</td>
-                  <td className="text-body-sm px-4 py-3 font-medium text-primary">{row.PDFSeam}</td>
+                  <td className="text-body-sm px-4 py-3 font-medium text-primary">{row.PDFJoinly}</td>
                   <td className="text-body-sm px-4 py-3 text-body">{row.Competitors}</td>
                 </tr>
               ))}

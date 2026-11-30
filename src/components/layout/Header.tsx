@@ -11,10 +11,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/90 backdrop-blur-xl">
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-6">
-        <NavLink to="/" className="flex min-w-0 items-center" aria-label="PDFSeam home">
+        <NavLink to="/" className="flex min-w-0 items-center" aria-label="PDFJoinly home">
           <img
             src="/logo.png"
-            alt="PDFSeam"
+            alt="PDFJoinly"
             className="h-16 w-[180px] object-cover"
           />
         </NavLink>

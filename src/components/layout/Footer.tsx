@@ -13,10 +13,10 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 md:px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
-            <Link to="/" className="inline-flex items-center" aria-label="PDFSeam home">
+            <Link to="/" className="inline-flex items-center" aria-label="PDFJoinly home">
               <img
                 src="/logo.png"
-                alt="PDFSeam"
+                alt="PDFJoinly"
                 className="h-12 w-[150px] object-cover"
               />
             </Link>
@@ -54,7 +54,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border pt-4 text-code-sm text-outline sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} PDFSeam</span>
+          <span>© {new Date().getFullYear()} PDFJoinly</span>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <span>Third-party licences:</span>
             {LICENSES.map(({ label, href }) => (

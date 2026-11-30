@@ -100,7 +100,7 @@ export async function splitPdf(
       const end = Math.min(start + interval - 1, totalPages - 1);
       groups.push(Array.from({ length: end - start + 1 }, (_, k) => start + k));
     }
-    groupNames = groups.map((_, i) => `pdfseam-split-part-${i + 1}.pdf`);
+    groupNames = groups.map((_, i) => `pdfjoinly-split-part-${i + 1}.pdf`);
   } else {
     const ranges = options.ranges;
     if (!ranges || ranges.length === 0) {
@@ -114,7 +114,7 @@ export async function splitPdf(
     groups = ranges.map(([start, end]) =>
       Array.from({ length: end - start + 1 }, (_, k) => start + k)
     );
-    groupNames = groups.map((_, i) => `pdfseam-split-range-${i + 1}.pdf`);
+    groupNames = groups.map((_, i) => `pdfjoinly-split-range-${i + 1}.pdf`);
   }
 
   const shouldZip = options.zipOutputs !== false && groups.length > 1;
@@ -152,7 +152,7 @@ export async function splitPdf(
       offset += c.length;
     }
     outputBuffers.push(toArrayBuffer(merged));
-    outputNames = ['pdfseam-split-pages.zip'];
+    outputNames = ['pdfjoinly-split-pages.zip'];
   } else {
     for (let i = 0; i < groups.length; i++) {
       throwIfCancelled(isCancelled);

@@ -17,7 +17,7 @@ export const BENEFITS = [
   },
   {
     title: 'Works across devices',
-    description: 'Open PDFSeam on Windows, macOS, Linux, or mobile in a modern browser.',
+    description: 'Open PDFJoinly on Windows, macOS, Linux, or mobile in a modern browser.',
     icon: 'devices',
   },
 ] as const;

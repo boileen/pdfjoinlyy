@@ -1,5 +1,5 @@
 /**
- * Tool catalog — ported from the original PDFSeam `catalog.mjs`.
+ * Tool catalog — ported from the original PDFJoinly `catalog.mjs`.
  * Pure data: no React, no PDF libraries. This single list drives the directory,
  * the generic tool pages, and (in later phases) the processing dispatcher.
  */

@@ -1,15 +1,15 @@
-# PDFSeam Architecture
+# PDFJoinly Architecture
 
-**Project:** PDFSeam — Client-Side PDF Merger & Splitter  
+**Project:** PDFJoinly — Client-Side PDF Merger & Splitter  
 **Document status:** Draft for implementation  
 **Owner:** Lead Engineer / Project Manager  
-**Sources:** Product Requirements Document (PRD), UI/UX design mockups (`stitch_pdfseam_saas_interface.zip`)
+**Sources:** Product Requirements Document (PRD), UI/UX design mockups (`stitch_pdfjoinly_saas_interface.zip`)
 
 ---
 
 ## 1. Overview
 
-PDFSeam is a static, single-page browser application that merges multiple PDFs into one, or splits one PDF into pages or ranges. **Every byte of user content stays inside the visitor's browser.** No files are uploaded to a server, no account is required, and there are no daily processing caps.
+PDFJoinly is a static, single-page browser application that merges multiple PDFs into one, or splits one PDF into pages or ranges. **Every byte of user content stays inside the visitor's browser.** No files are uploaded to a server, no account is required, and there are no daily processing caps.
 
 The architecture follows three hard rules:
 1. **No PDF bytes in React state.** Files are stored as `File` handles; bytes are read on demand and released immediately after use.
@@ -55,7 +55,7 @@ The architecture follows three hard rules:
 ## 4. Directory structure
 
 ```
-pdfseam/
+pdfjoinly/
 ├── index.html
 ├── vite.config.ts
 ├── tsconfig.json
@@ -237,7 +237,7 @@ interface SplitJob {
 3. Mode selected:
    - **Range:** normalised ranges → worker slices pages → single PDF or per-range PDFs zipped.
    - **Interval:** every N pages → worker creates chunks → zipped.
-   - **Burst:** every page → individual PDFs → single `pdfseam-split-pages.zip`.
+   - **Burst:** every page → individual PDFs → single `pdfjoinly-split-pages.zip`.
 4. Worker streams output through `fflate` (`ZipPassThrough`) so large bursts never hold all PDFs in memory simultaneously.
 5. Download, then cleanup as above.
 

@@ -14,7 +14,7 @@ export function Meta() {
     (tool
       ? {
           path: location.pathname,
-          title: `${tool.title} — PDFSeam`,
+          title: `${tool.title} — PDFJoinly`,
           description: `${tool.description} Choose your options and download the result.`,
           h1: tool.title,
           keyword: `${tool.title.toLowerCase()} pdf tool`,
@@ -26,7 +26,7 @@ export function Meta() {
       <title>{seo.title}</title>
       <meta name="description" content={seo.description} />
       <meta name="keywords" content={seo.keyword} />
-      <link rel="canonical" href={`https://pdfseam.com${seo.path}`} />
+      <link rel="canonical" href={`https://pdfjoinly.com${seo.path}`} />
     </Helmet>
   );
 }

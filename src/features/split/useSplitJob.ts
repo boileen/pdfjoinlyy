@@ -77,7 +77,7 @@ export function useSplitJob() {
 
       const result = await promise;
       result.blobs.forEach((data, index) => {
-        downloadBlob(data, result.blobNames[index] || `pdfseam-split-${index + 1}.pdf`);
+        downloadBlob(data, result.blobNames[index] || `pdfjoinly-split-${index + 1}.pdf`);
       });
 
       setSplitJob({ status: 'done', progress: 100 });

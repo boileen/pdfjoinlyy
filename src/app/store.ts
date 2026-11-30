@@ -141,7 +141,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   })),
 
   // ---------- Merge ----------
-  merge: { ...idleJob, outputName: 'pdfseam-merged.pdf' },
+  merge: { ...idleJob, outputName: 'pdfjoinly-merged.pdf' },
 
   setOutputName: (name) => set((s) => ({ merge: { ...s.merge, outputName: name } })),
   setMergeJob: (patch) => set((s) => ({ merge: { ...s.merge, ...patch } })),
@@ -198,7 +198,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   // ---------- Global ----------
   resetWorkspace: () => set({
     files: [],
-    merge: { ...idleJob, outputName: 'pdfseam-merged.pdf' },
+    merge: { ...idleJob, outputName: 'pdfjoinly-merged.pdf' },
     split: {
       ...idleJob,
       mode: 'range',
