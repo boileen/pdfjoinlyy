@@ -86,35 +86,49 @@ async function main() {
   preview.stdout.on('data', (d) => process.stdout.write(d));
   preview.stderr.on('data', (d) => process.stderr.write(d));
 
+  let prerendered = 0;
   try {
     await waitForServer(BASE);
-    const browser = await chromium.launch({ headless: true });
-    const page = await browser.newPage();
-
-    for (const route of routes) {
-      await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle', timeout: 30000 });
-      await page.waitForTimeout(250); // allow Helmet to settle
-      let html = await page.content();
-      if (!html.includes('PDFJoinly')) {
-        throw new Error(`Unexpected content for ${route}: does not include PDFJoinly marker`);
-      }
-      // Keep only the last <title> (Helmet) when duplicates exist
-      const titles = html.match(/<title[^>]*>[\s\S]*?<\/title>/gi) || [];
-      if (titles.length > 1) {
-        const keep = titles[titles.length - 1];
-        let first = true;
-        html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, (m) => {
-          if (m === keep && first) { first = false; return m; }
-          if (m === keep && !first) return '';
-          return '';
-        });
-      }
-      // Drop react-markdown node attr artifacts
-      html = html.replace(/ node="\[object Object\]"/g, '');
-      writeRouteHtml(route, html);
+    let browser;
+    try {
+      browser = await chromium.launch({ headless: true });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn('Prerender skipped: Chromium could not launch in this environment.');
+      console.warn(msg);
+      console.warn('The build will continue without prerendered blog HTML.');
+      browser = null;
     }
 
-    await browser.close();
+    if (browser) {
+      const page = await browser.newPage();
+
+      for (const route of routes) {
+        await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle', timeout: 30000 });
+        await page.waitForTimeout(250); // allow Helmet to settle
+        let html = await page.content();
+        if (!html.includes('PDFJoinly')) {
+          throw new Error(`Unexpected content for ${route}: does not include PDFJoinly marker`);
+        }
+        // Keep only the last <title> (Helmet) when duplicates exist
+        const titles = html.match(/<title[^>]*>[\s\S]*?<\/title>/gi) || [];
+        if (titles.length > 1) {
+          const keep = titles[titles.length - 1];
+          let first = true;
+          html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, (m) => {
+            if (m === keep && first) { first = false; return m; }
+            if (m === keep && !first) return '';
+            return '';
+          });
+        }
+        // Drop react-markdown node attr artifacts
+        html = html.replace(/ node="\[object Object\]"/g, '');
+        writeRouteHtml(route, html);
+        prerendered += 1;
+      }
+
+      await browser.close();
+    }
   } finally {
     preview.kill();
     if (process.platform === 'win32') {
@@ -122,7 +136,11 @@ async function main() {
     }
   }
 
-  console.log(`Prerendered ${routes.length} routes.`);
+  if (prerendered > 0) {
+    console.log(`Prerendered ${prerendered} routes.`);
+  } else {
+    console.log('Prerender skipped.');
+  }
   process.exit(0);
 }
 
