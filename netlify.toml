@@ -1,0 +1,3 @@
+[build]
+  command = "npx playwright install chromium && npm run build"
+  publish = "dist"
