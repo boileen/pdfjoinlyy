@@ -7,7 +7,7 @@ import { BENEFITS } from '@/content/benefits';
 import { STEPS } from '@/content/steps';
 import { COMPARISON } from '@/content/comparison';
 import { FAQS } from '@/content/faq';
-import { CATEGORIES, CATEGORY_COUNT, getTool, TOOL_COUNT } from '@/data/catalog';
+import { CATEGORIES, getTool } from '@/data/catalog';
 
 const QUICK_TOOL_IDS = ['compress', 'image', 'organize', 'protect'] as const;
 
