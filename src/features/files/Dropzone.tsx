@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useRef } from 'react';
 import { useAppStore } from '@/app/store';
 import { useFileIngest } from './useFileIngest';
 import { getPdfPageCount } from '@/core/thumbs/pdfjs';
 import { MESSAGES } from '@/core/messages';
+import { Icon } from '@/features/ui/Icon';
 
 interface DropzoneProps {
   multiple?: boolean;
@@ -12,6 +13,7 @@ interface DropzoneProps {
 
 export function Dropzone({ multiple = true, active = false, replace = false }: DropzoneProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const addFiles = useAppStore((s) => s.addFiles);
   const clearFiles = useAppStore((s) => s.clearFiles);
   const addToast = useAppStore((s) => s.addToast);
@@ -73,14 +75,22 @@ export function Dropzone({ multiple = true, active = false, replace = false }: D
 
   return (
     <div
-      className={`relative border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
-        highlighted ? 'border-primary bg-primary-tint' : 'border-border bg-surface'
+      className={`group relative rounded-xl border border-dashed py-8 px-6 text-center shadow-inner transition-all cursor-pointer ${
+        highlighted
+          ? 'border-primary-container bg-primary-fixed/35 ring-2 ring-primary/20'
+          : 'border-outline-variant/60 bg-primary-fixed/20 hover:bg-primary-fixed/30'
       }`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
+      onClick={(e) => {
+        // Prevent re-triggering if the button was clicked
+        if ((e.target as HTMLElement).closest('button, label')) return;
+        fileInputRef.current?.click();
+      }}
     >
       <input
+        ref={fileInputRef}
         type="file"
         accept="application/pdf,.pdf"
         multiple={multiple}
@@ -88,15 +98,21 @@ export function Dropzone({ multiple = true, active = false, replace = false }: D
         className="sr-only"
         id="pdf-dropzone-input"
       />
+      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary-fixed text-primary-container shadow-sm transition-transform group-hover:scale-105">
+        <Icon name="library_add" size={26} />
+      </div>
+      <div className="mb-2 text-body-md font-semibold text-heading">
+        {MESSAGES.dropzone.title} {MESSAGES.dropzone.subtitle}
+      </div>
       <label htmlFor="pdf-dropzone-input" className="inline-block cursor-pointer">
-        <span className="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all bg-primary text-white hover:bg-primary-hover px-4 py-2 text-sm">
-          {multiple ? 'Select PDF Files' : 'Select PDF File'}
+        <span className="inline-flex items-center gap-2 rounded-xl bg-primary-container px-5 py-2.5 text-body-sm font-semibold text-on-primary shadow-sm transition-all hover:bg-primary active:scale-95">
+          <Icon name="add_circle" size={18} />
+          <span>{multiple ? 'Select PDF Files' : 'Select PDF File'}</span>
         </span>
       </label>
-      <p className="mt-3 text-sm text-body">
-        {MESSAGES.dropzone.title} {MESSAGES.dropzone.subtitle}
-      </p>
-      <p className="mt-1 text-xs text-body">{MESSAGES.dropzone.processing}</p>
+      <div className="mt-2 text-code-sm font-medium text-outline">
+        {MESSAGES.dropzone.processing}
+      </div>
     </div>
   );
 }

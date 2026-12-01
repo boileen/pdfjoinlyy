@@ -7,7 +7,9 @@ import { BENEFITS } from '@/content/benefits';
 import { STEPS } from '@/content/steps';
 import { COMPARISON } from '@/content/comparison';
 import { FAQS } from '@/content/faq';
-import { CATEGORIES, CATEGORY_COUNT, TOOL_COUNT } from '@/data/catalog';
+import { CATEGORIES, CATEGORY_COUNT, getTool, TOOL_COUNT } from '@/data/catalog';
+
+const QUICK_TOOL_IDS = ['compress', 'image', 'organize', 'protect'] as const;
 
 const FLAGSHIPS = [
   {
@@ -15,14 +17,12 @@ const FLAGSHIPS = [
     icon: 'call_merge',
     title: 'Merge PDF',
     description: 'Combine multiple PDFs into one file. Drag to reorder before you merge.',
-    meta: 'Up to 25 files',
   },
   {
     to: '/split-pdf',
     icon: 'call_split',
     title: 'Split PDF',
     description: 'Pull out page ranges, split every page, or choose the pages you want.',
-    meta: 'By range or burst',
   },
 ] as const;
 
@@ -41,23 +41,29 @@ export function HomePage() {
       />
 
       <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
-        <Link
-          to="/merge-pdf"
-          className="inline-flex items-center gap-2 rounded-md bg-primary-container px-6 py-3 text-body-md font-semibold text-white shadow-sm transition-colors hover:bg-primary"
-        >
-          <Icon name="call_merge" size={18} />
-          Merge PDFs
-          <Icon name="arrow_forward" size={16} />
-        </Link>
+        {QUICK_TOOL_IDS.map((id) => {
+          const tool = getTool(id);
+          if (!tool) return null;
+          return (
+            <Link
+              key={id}
+              to={`/tools/${id}`}
+              className="inline-flex items-center rounded-lg border border-border bg-surface px-4 py-2.5 text-body-md font-medium text-heading shadow-sm transition-colors hover:border-primary hover:text-primary"
+            >
+              {tool.title}
+            </Link>
+          );
+        })}
         <Link
           to="/tools"
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-6 py-3 text-body-md font-semibold text-heading transition-colors hover:bg-surface-low"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-low px-4 py-2.5 text-body-md font-medium text-body transition-colors hover:border-primary hover:text-primary"
         >
-          Browse all {TOOL_COUNT} tools
+          All tools
+          <Icon name="arrow_forward" size={16} />
         </Link>
       </div>
 
-      <Section eyebrow="Popular tools" title="Start with the two most-used tools">
+      <Section title="Popular tools">
         <div className="grid gap-4 md:grid-cols-2">
           {FLAGSHIPS.map((tool) => (
             <Link
@@ -69,33 +75,24 @@ export function HomePage() {
                 <Icon name={tool.icon} size={26} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
+                <span className="block">
                   <span className="text-headline-md text-heading">{tool.title}</span>
-                  <Icon
-                    name="arrow_forward"
-                    size={18}
-                    className="text-outline transition-transform group-hover:translate-x-1 group-hover:text-primary"
-                  />
                 </span>
                 <span className="text-body-md mt-1 block text-body">{tool.description}</span>
-                <span className="text-code-sm mt-3 inline-block rounded bg-surface-low px-2 py-1 text-outline">
-                  {tool.meta}
-                </span>
               </span>
             </Link>
           ))}
         </div>
       </Section>
 
-      <Section eyebrow="How it works" title="Three steps, no learning curve">
+      <Section title="How it works">
         <div className="grid gap-4 md:grid-cols-3">
           {STEPS.map((item) => (
             <div key={item.step} className="rounded-xl border border-border bg-surface p-5 shadow-sm">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex items-center">
                 <span className="text-code-md flex h-9 w-9 items-center justify-center rounded-lg bg-primary-fixed text-primary">
                   {item.step}
                 </span>
-                <Icon name={item.icon} size={22} className="text-outline" />
               </div>
               <h3 className="text-headline-sm text-heading">{item.title}</h3>
               <p className="text-body-md mt-1.5 text-body">{item.description}</p>
@@ -104,7 +101,7 @@ export function HomePage() {
         </div>
       </Section>
 
-      <Section eyebrow="Benefits" title="Built for everyday PDF work">
+      <Section title="Benefits">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((benefit) => (
             <div
@@ -121,10 +118,7 @@ export function HomePage() {
         </div>
       </Section>
 
-      <Section
-        eyebrow="Full tool catalog"
-        title={`${TOOL_COUNT} tools across ${CATEGORY_COUNT} categories`}
-      >
+      <Section title="Full tool catalog">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((category) => (
             <div
@@ -155,7 +149,7 @@ export function HomePage() {
         </div>
       </Section>
 
-      <Section eyebrow="Comparison" title="How PDFJoinly compares">
+      <Section title="Comparison">
         <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
           <table className="w-full text-left">
             <thead className="bg-surface-low">
@@ -184,7 +178,7 @@ export function HomePage() {
         </div>
       </Section>
 
-      <Section eyebrow="Questions" title="Frequently asked questions">
+      <Section title="Questions">
         <Faq items={FAQS} />
       </Section>
 

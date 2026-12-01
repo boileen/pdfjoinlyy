@@ -2,7 +2,6 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useAppStore, type PdfFile } from '@/app/store';
 import { Icon } from '@/features/ui/Icon';
-import { PdfThumbnail } from './PdfThumbnail';
 import { formatFileSize } from '@/features/files/validate';
 
 interface FileCardProps {
@@ -22,35 +21,54 @@ export function FileCard({ item, index, total }: FileCardProps) {
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`flex items-center gap-3 rounded-lg border bg-surface p-3 ${
-        isDragging ? 'z-10 border-primary shadow-lg' : 'border-border'
+      className={`file-item flex items-center gap-3 rounded-xl border border-slate-100 bg-surface p-3 shadow-sm transition-all hover:shadow-md ${
+        isDragging ? 'z-10 border-primary ring-2 ring-primary/20 shadow-lg' : ''
       }`}
     >
-      <button
+      <div
         {...attributes}
         {...listeners}
-        className="cursor-grab touch-none p-1 text-body hover:text-heading active:cursor-grabbing"
+        className="cursor-grab p-1 text-outline hover:text-heading active:cursor-grabbing"
+        title="Drag to reorder"
         aria-label={`Drag to reorder ${item.name}`}
       >
         <Icon name="drag_indicator" size={20} />
-      </button>
+      </div>
 
-      <PdfThumbnail file={item.file} className="h-16 w-12 flex-shrink-0" />
-
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-sm font-medium text-heading" title={item.name}>
-          {item.name}
+      {/* Simulated Document Sheetlet */}
+      <div className="relative flex h-13 w-10 shrink-0 flex-col justify-between overflow-hidden rounded-md bg-surface-container-high p-1 shadow-inner">
+        <div className="flex h-2 w-4 items-center justify-center rounded-[2px] bg-primary-container">
+          <span className="text-[6px] font-bold tracking-tighter text-on-primary">PDF</span>
         </div>
-        <div className="text-code-md mt-0.5 text-body">
-          {item.pages} pages · {formatFileSize(item.size)}
+        <div className="my-auto space-y-0.5">
+          <div className="h-0.5 w-full rounded-full bg-outline-variant" />
+          <div className="h-0.5 w-4/5 rounded-full bg-outline-variant" />
+          <div className="h-0.5 w-3/5 rounded-full bg-outline-variant" />
+        </div>
+        <div className="text-right font-mono text-[7px] font-semibold text-outline">
+          {index + 1}
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
+      {/* File Details */}
+      <div className="min-w-0 flex-1 pr-1">
+        <div className="truncate text-body-sm font-semibold text-heading" title={item.name}>
+          {item.name}
+        </div>
+        <div className="mt-0.5">
+          <span className="inline-block rounded-md bg-surface-low px-2 py-0.5 font-mono text-code-sm text-body">
+            {item.pages} page{item.pages !== 1 ? 's' : ''} · {formatFileSize(item.size)}
+          </span>
+        </div>
+      </div>
+
+      {/* Reorder & Action Controls */}
+      <div className="flex shrink-0 items-center gap-0.5">
         <button
           onClick={() => moveFile(item.id, 'up')}
           disabled={index === 0}
-          className="rounded p-1.5 text-body hover:bg-surface-low disabled:opacity-30"
+          className="rounded-md p-1 text-outline transition-colors hover:bg-surface-container hover:text-heading disabled:opacity-20"
+          title="Move Up"
           aria-label={`Move ${item.name} up`}
         >
           <Icon name="keyboard_arrow_up" size={18} />
@@ -58,14 +76,16 @@ export function FileCard({ item, index, total }: FileCardProps) {
         <button
           onClick={() => moveFile(item.id, 'down')}
           disabled={index === total - 1}
-          className="rounded p-1.5 text-body hover:bg-surface-low disabled:opacity-30"
+          className="rounded-md p-1 text-outline transition-colors hover:bg-surface-container hover:text-heading disabled:opacity-20"
+          title="Move Down"
           aria-label={`Move ${item.name} down`}
         >
           <Icon name="keyboard_arrow_down" size={18} />
         </button>
         <button
           onClick={() => removeFile(item.id)}
-          className="rounded p-1.5 text-error hover:bg-red-50"
+          className="ml-0.5 rounded-md p-1 text-outline transition-colors hover:bg-red-50 hover:text-error"
+          title="Remove"
           aria-label={`Remove ${item.name}`}
         >
           <Icon name="delete" size={18} />

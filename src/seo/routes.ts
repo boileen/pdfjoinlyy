@@ -40,6 +40,14 @@ export const SEO_ROUTES: RouteSEO[] = [
     keyword: 'pdf tools online browser',
   },
   {
+    path: '/blog',
+    title: 'PDF Guides & Tutorials | PDFJoinly',
+    description:
+      'Practical guides for merging, splitting, compressing, and managing PDF files with browser-based tools.',
+    h1: 'PDF guides that get to the point',
+    keyword: 'pdf guides pdf tutorials',
+  },
+  {
     path: '/privacy-policy',
     title: 'Privacy Policy | PDFJoinly',
     description: 'The PDFJoinly privacy policy page is being prepared. Check back soon for the full policy.',

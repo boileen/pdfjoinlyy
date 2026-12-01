@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { AppProvider } from './app/providers';
@@ -10,6 +11,9 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { WorkspaceShell } from './app/WorkspaceShell';
 import { Meta } from './seo/Meta';
 
+const BlogIndexPage = lazy(() => import('./pages/BlogIndexPage').then((m) => ({ default: m.BlogIndexPage })));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
+
 function App() {
   return (
     <HelmetProvider>
@@ -17,17 +21,21 @@ function App() {
         <BrowserRouter>
           <Meta />
           <WorkspaceShell>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/merge-pdf" element={<MergePage />} />
-              <Route path="/split-pdf" element={<SplitPage />} />
-              <Route path="/extract" element={<Navigate to="/split-pdf" replace />} />
-              <Route path="/tools" element={<ToolsPage />} />
-              <Route path="/tools/extract" element={<Navigate to="/split-pdf" replace />} />
-              <Route path="/tools/:toolId" element={<ToolPage />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+            <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-10 text-body">Loading…</div>}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/merge-pdf" element={<MergePage />} />
+                <Route path="/split-pdf" element={<SplitPage />} />
+                <Route path="/extract" element={<Navigate to="/split-pdf" replace />} />
+                <Route path="/tools" element={<ToolsPage />} />
+                <Route path="/tools/extract" element={<Navigate to="/split-pdf" replace />} />
+                <Route path="/tools/:toolId" element={<ToolPage />} />
+                <Route path="/blog" element={<BlogIndexPage />} />
+                <Route path="/blog/:slug" element={<BlogPostPage />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
           </WorkspaceShell>
         </BrowserRouter>
       </AppProvider>

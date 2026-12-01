@@ -36,7 +36,7 @@ export function MergeQueue() {
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
       <SortableContext items={files.map((f) => f.id)} strategy={verticalListSortingStrategy}>
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2.5">
           {files.map((item, index) => (
             <FileCard key={item.id} item={item} index={index} total={files.length} />
           ))}

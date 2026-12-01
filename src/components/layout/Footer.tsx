@@ -15,13 +15,16 @@ export function Footer() {
           <div className="max-w-xs">
             <Link to="/" className="inline-flex items-center" aria-label="PDFJoinly home">
               <img
-                src="/logo.png"
+                src="/brand-logo.png"
                 alt="PDFJoinly"
-                className="h-12 w-[150px] object-cover"
+                className="h-8 w-auto object-contain flex-shrink-0"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = 'none';
+                }}
               />
             </Link>
             <p className="text-body-sm mt-3 leading-relaxed text-body">
-              Browser-based tools for working with PDF files.
+              100% Client-side WebAssembly PDF engine.
             </p>
           </div>
 
@@ -39,6 +42,9 @@ export function Footer() {
               </Link>
               <Link to="/split-pdf" className="text-body transition-colors hover:text-primary">
                 Split PDF
+              </Link>
+              <Link to="/blog" className="text-body transition-colors hover:text-primary">
+                Blog
               </Link>
             </div>
             <div className="flex flex-col gap-2">

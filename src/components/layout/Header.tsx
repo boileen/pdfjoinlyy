@@ -13,9 +13,12 @@ export function Header() {
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-6">
         <NavLink to="/" className="flex min-w-0 items-center" aria-label="PDFJoinly home">
           <img
-            src="/logo.png"
+            src="/brand-logo.png"
             alt="PDFJoinly"
-            className="h-16 w-[180px] object-cover"
+            className="h-8 w-auto object-contain flex-shrink-0 md:h-9"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).style.display = 'none';
+            }}
           />
         </NavLink>
 

@@ -1,6 +1,6 @@
 export const COMPARISON = [
   {
-    feature: 'Merge up to 25 files',
+    feature: 'Merge multiple files',
     PDFJoinly: 'Yes',
     Competitors: 'Varies',
   },
