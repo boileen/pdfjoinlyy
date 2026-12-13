@@ -34,7 +34,6 @@ const LIMITS: Record<string, string> = {
     'Uses qpdf to rebuild the file structure. Severely damaged or truncated PDFs may not be recoverable.',
   workflow:
     'Combines three edits in one pass: rotation is added to any existing rotation, numbers use bottom centre, and the watermark is centred at 25% opacity.',
-  translate: 'Requires Chrome’s experimental Translator API. Other browsers show a clear error.',
   sign: 'Signatures are visual marks, not cryptographic digital signatures.',
 };
 

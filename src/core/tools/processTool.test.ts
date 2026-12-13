@@ -6,7 +6,7 @@ const GENERIC = TOOLS.filter((tool) => tool.kind === 'generic');
 
 describe('processTool dispatcher', () => {
   it('registers a handler for every generic catalog tool', () => {
-    expect(GENERIC).toHaveLength(31);
+    expect(GENERIC).toHaveLength(30);
     for (const tool of GENERIC) {
       expect(hasToolHandler(tool.id)).toBe(true);
     }

@@ -246,10 +246,13 @@ const RAW_CATEGORIES: ReadonlyArray<readonly [string, ReadonlyArray<ToolTuple>]>
 export const categoryId = (name: string): string =>
   `group-${name.toLowerCase().replaceAll(' ', '-')}`;
 
+// Keep unfinished tools out of discovery and direct tool routes until ready.
+const UNAVAILABLE_TOOL_IDS = new Set(['translate']);
+
 export const CATEGORIES: readonly Category[] = RAW_CATEGORIES.map(([name, items]) => ({
   id: categoryId(name),
   name,
-  tools: items.map(([id, title, description, settings]) => ({
+  tools: items.filter(([id]) => !UNAVAILABLE_TOOL_IDS.has(id)).map(([id, title, description, settings]) => ({
     id,
     title,
     description,

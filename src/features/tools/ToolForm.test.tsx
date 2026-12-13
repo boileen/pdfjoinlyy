@@ -21,7 +21,7 @@ function render(toolId: string): string {
 
 describe('ToolForm catalog smoke test', () => {
   it('covers every generic tool', () => {
-    expect(GENERIC).toHaveLength(31);
+    expect(GENERIC).toHaveLength(30);
   });
 
   it('renders the dropzone, settings, and process button for every tool', () => {
