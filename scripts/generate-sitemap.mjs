@@ -12,6 +12,8 @@ const staticRoutes = [
   { path: '/split-pdf', changefreq: 'weekly', priority: '0.9' },
   { path: '/tools', changefreq: 'weekly', priority: '0.8' },
   { path: '/blog', changefreq: 'weekly', priority: '0.8' },
+  { path: '/about', changefreq: 'monthly', priority: '0.3' },
+  { path: '/contact', changefreq: 'monthly', priority: '0.3' },
   { path: '/privacy-policy', changefreq: 'monthly', priority: '0.3' },
 ];
 

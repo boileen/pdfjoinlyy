@@ -8,6 +8,8 @@ import { SplitPage } from './pages/SplitPage';
 import { ToolsPage } from './pages/ToolsPage';
 import { ToolPage } from './pages/ToolPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 import { WorkspaceShell } from './app/WorkspaceShell';
 import { Meta } from './seo/Meta';
 
@@ -32,6 +34,8 @@ function App() {
                 <Route path="/tools/:toolId" element={<ToolPage />} />
                 <Route path="/blog" element={<BlogIndexPage />} />
                 <Route path="/blog/:slug" element={<BlogPostPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>

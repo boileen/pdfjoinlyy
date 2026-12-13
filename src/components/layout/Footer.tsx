@@ -48,7 +48,13 @@ export function Footer() {
               </Link>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-code-sm uppercase tracking-wider text-outline">Legal</span>
+              <span className="text-code-sm uppercase tracking-wider text-outline">About & contact</span>
+              <Link to="/about" className="text-body transition-colors hover:text-primary hover:underline">
+                About
+              </Link>
+              <Link to="/contact" className="text-body transition-colors hover:text-primary hover:underline">
+                Contact
+              </Link>
               <Link
                 to="/privacy-policy"
                 className="text-body transition-colors hover:text-primary hover:underline"
