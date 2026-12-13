@@ -95,16 +95,6 @@ const positions: ReadonlyArray<readonly [string, string]> = [
   ['top-right', 'Top right'],
 ];
 
-const languages: ReadonlyArray<readonly [string, string]> = [
-  ['en', 'English'],
-  ['es', 'Spanish'],
-  ['fr', 'French'],
-  ['de', 'German'],
-  ['it', 'Italian'],
-  ['pt', 'Portuguese'],
-  ['nl', 'Dutch'],
-];
-
 // ---------------------------------------------------------------------------
 // Icons (Material Symbols names)
 // ---------------------------------------------------------------------------
@@ -141,7 +131,6 @@ const ICONS: Record<string, string> = {
   redact: 'ink_eraser',
   compare: 'compare',
   summary: 'summarize',
-  translate: 'translate',
   markdown: 'code',
   workflow: 'account_tree',
 };
@@ -227,7 +216,6 @@ const RAW_CATEGORIES: ReadonlyArray<readonly [string, ReadonlyArray<ToolTuple>]>
     'Document intelligence',
     [
       ['summary', 'Summarize PDF', 'Extract key sentences from the document text.', { fields: [number('count', 'Number of sentences', 5, 1, 25)] }],
-      ['translate', 'Translate PDF', 'Translate selectable text into another language and create a text-based PDF.', { fields: [options('source', 'Source language', languages), options('target', 'Target language', languages.slice(1).concat(languages.slice(0, 1)))] }],
       ['markdown', 'PDF to Markdown', 'Export selectable text to Markdown with page headings and inferred headings.', { fields: [range] }],
     ],
   ],
@@ -246,13 +234,10 @@ const RAW_CATEGORIES: ReadonlyArray<readonly [string, ReadonlyArray<ToolTuple>]>
 export const categoryId = (name: string): string =>
   `group-${name.toLowerCase().replaceAll(' ', '-')}`;
 
-// Keep unfinished tools out of discovery and direct tool routes until ready.
-const UNAVAILABLE_TOOL_IDS = new Set(['translate']);
-
 export const CATEGORIES: readonly Category[] = RAW_CATEGORIES.map(([name, items]) => ({
   id: categoryId(name),
   name,
-  tools: items.filter(([id]) => !UNAVAILABLE_TOOL_IDS.has(id)).map(([id, title, description, settings]) => ({
+  tools: items.map(([id, title, description, settings]) => ({
     id,
     title,
     description,
