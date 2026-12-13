@@ -157,7 +157,7 @@ export function MergePage() {
                         type="text"
                         value={outputName}
                         onChange={(e) => setOutputName(e.target.value)}
-                        placeholder="pdfseam-merged.pdf"
+                        placeholder="pdfjoinly-merged.pdf"
                         className="w-full bg-surface text-heading font-mono text-code-md px-3 py-2 pr-8 rounded-lg border border-slate-200 focus:outline-none focus:border-primary transition-colors"
                       />
                       <span className="absolute right-2.5 top-2.5 pointer-events-none text-outline">
